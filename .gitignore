@@ -16,3 +16,5 @@
 # Local-only files
 /.env.dev
 /.codex
+/docker/ssl/*.crt
+/docker/ssl/*.key
