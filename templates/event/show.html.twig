@@ -1,0 +1,62 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ event.title }}{% endblock %}
+{% block meta_description %}See details for {{ event.title }} in {{ event.location }}, check availability, and reserve your spot online.{% endblock %}
+
+{% block body %}
+<section class="event-detail">
+    <div class="container">
+        <a href="{{ path('app_home') }}" class="back-link">← Back to Events</a>
+
+        <div class="event-detail-grid">
+            <div class="event-detail-image">
+                {% if event.image %}
+                    <img src="{{ asset(event.image) }}" alt="{{ event.title }}">
+                {% else %}
+                    <div class="event-detail-placeholder">
+                        <span>🎉</span>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="event-detail-info">
+                <h1 class="event-detail-title">{{ event.title }}</h1>
+
+                <div class="event-meta">
+                    <div class="meta-item">
+                        <span class="meta-icon">📅</span>
+                        <span>{{ event.date|date('l, F j, Y') }} at {{ event.date|date('H:i') }}</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-icon">📍</span>
+                        <span>{{ event.location }}</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-icon">💺</span>
+                        {% if event.availableSeats > 0 %}
+                            <span class="seats-available">{{ event.availableSeats }} seats available out of {{ event.seats }}</span>
+                        {% else %}
+                            <span class="seats-full">Sold Out</span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="event-description">
+                    <h2>About this event</h2>
+                    <p>{{ event.description|nl2br }}</p>
+                </div>
+
+                {% if event.availableSeats > 0 %}
+                    <a href="{{ path('app_reservation_new', {id: event.id}) }}" class="btn btn-primary btn-lg">
+                        Reserve Now
+                    </a>
+                {% else %}
+                    <button class="btn btn-disabled btn-lg" disabled>
+                        Event is Full
+                    </button>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

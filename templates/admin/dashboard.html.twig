@@ -1,0 +1,62 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block body %}
+<div class="admin-header">
+    <h1>Event Dashboard</h1>
+    <a href="{{ path('admin_event_new') }}" class="btn btn-primary">+ Create New Event</a>
+</div>
+
+<div class="admin-stats">
+    <div class="stat-card">
+        <div class="stat-number">{{ events|length }}</div>
+        <div class="stat-label">Total Events</div>
+    </div>
+</div>
+
+{% if events is empty %}
+    <div class="empty-state">
+        <p>No events yet. Create your first event!</p>
+    </div>
+{% else %}
+    <div class="admin-table-wrapper">
+        <table class="admin-table" id="eventsTable">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Date</th>
+                    <th>Location</th>
+                    <th>Seats</th>
+                    <th>Reservations</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for event in events %}
+                    <tr>
+                        <td>{{ event.id }}</td>
+                        <td><strong>{{ event.title }}</strong></td>
+                        <td>{{ event.date|date('M d, Y H:i') }}</td>
+                        <td>{{ event.location }}</td>
+                        <td>{{ event.availableSeats }} / {{ event.seats }}</td>
+                        <td>
+                            <a href="{{ path('admin_event_reservations', {id: event.id}) }}" class="link">
+                                {{ event.reservations|length }} reservations
+                            </a>
+                        </td>
+                        <td class="actions">
+                            <a href="{{ path('admin_event_edit', {id: event.id}) }}" class="btn btn-sm btn-edit">Edit</a>
+                            <form method="post" action="{{ path('admin_event_delete', {id: event.id}) }}" style="display:inline;">
+                                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ event.id) }}">
+                                <button type="submit" class="btn btn-sm btn-delete">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Admin{% endblock %} | EventBook Admin</title>
+    <link rel="stylesheet" href="{{ asset('css/admin.css') }}?v=20260330">
+</head>
+<body>
+    <nav class="admin-navbar">
+        <div class="container admin-navbar-content">
+            <a href="{{ path('admin_dashboard') }}" class="admin-brand">
+                <span>🎪</span> EventBook <span class="admin-badge">Admin</span>
+            </a>
+            <div class="admin-nav-links">
+                <a href="{{ path('admin_dashboard') }}">Dashboard</a>
+                <a href="{{ path('admin_event_new') }}">+ New Event</a>
+                <a href="{{ path('admin_logout') }}" class="btn-logout">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="admin-main">
+        <div class="container">
+            {% for message in app.flashes('success') %}
+                <div class="alert alert-success">{{ message }}</div>
+            {% endfor %}
+            {% for message in app.flashes('error') %}
+                <div class="alert alert-error">{{ message }}</div>
+            {% endfor %}
+
+            {% block body %}{% endblock %}
+        </div>
+    </main>
+</body>
+</html>
