@@ -64,7 +64,16 @@ class EventController extends AbstractController
     {
         if ($request->isMethod('POST')) {
             $event = new Event();
-            $this->handleEventForm($event, $request);
+            try {
+                $this->handleEventForm($event, $request);
+            } catch (\InvalidArgumentException $exception) {
+                $this->addFlash('error', $exception->getMessage());
+
+                return $this->render('admin/event_form.html.twig', [
+                    'event' => $event,
+                    'action' => 'Create',
+                ]);
+            }
 
             $this->entityManager->persist($event);
             $this->entityManager->flush();
@@ -83,7 +92,17 @@ class EventController extends AbstractController
     public function adminEdit(Event $event, Request $request): Response
     {
         if ($request->isMethod('POST')) {
-            $this->handleEventForm($event, $request);
+            try {
+                $this->handleEventForm($event, $request);
+            } catch (\InvalidArgumentException $exception) {
+                $this->addFlash('error', $exception->getMessage());
+
+                return $this->render('admin/event_form.html.twig', [
+                    'event' => $event,
+                    'action' => 'Edit',
+                ]);
+            }
+
             $this->entityManager->flush();
 
             $this->addFlash('success', 'Event updated successfully!');
@@ -124,8 +143,23 @@ class EventController extends AbstractController
     {
         $event->setTitle($request->request->get('title'));
         $event->setDescription($request->request->get('description'));
-        $event->setDate(new \DateTime($request->request->get('date')));
-        $event->setLocation($request->request->get('location'));
+        $dateValue = trim((string) $request->request->get('date', ''));
+        $timeValue = trim((string) $request->request->get('time', ''));
+        $dateTimeValue = str_contains($dateValue, 'T')
+            ? $dateValue
+            : sprintf('%s %s', $dateValue, $timeValue !== '' ? $timeValue : '00:00');
+        $event->setDate(new \DateTime($dateTimeValue));
+
+        $submittedLocation = trim((string) $request->request->get('location', ''));
+        $submittedMapUrl = trim((string) $request->request->get('location_map_url', ''));
+        $existingLocation = $event->getLocation();
+        $locationChanged = $event->getId() === null || $existingLocation === null || $existingLocation !== $submittedLocation;
+
+        if ($locationChanged && !$this->isGoogleMapsUrl($submittedMapUrl)) {
+            throw new \InvalidArgumentException('Please paste a valid Google Maps link for the selected location.');
+        }
+
+        $event->setLocation($submittedLocation);
         $event->setSeats((int) $request->request->get('seats'));
 
         
@@ -144,5 +178,43 @@ class EventController extends AbstractController
             } catch (FileException $e) {
             }
         }
+    }
+
+    private function isGoogleMapsUrl(string $url): bool
+    {
+        if ($url === '' || filter_var($url, FILTER_VALIDATE_URL) === false) {
+            return false;
+        }
+
+        $parts = parse_url($url);
+        if ($parts === false || !isset($parts['host'])) {
+            return false;
+        }
+
+        $host = strtolower($parts['host']);
+        $path = strtolower($parts['path'] ?? '');
+        $query = strtolower($parts['query'] ?? '');
+        $isGoogleHost = (bool) preg_match('/(^|\\.)google\\.[a-z.]+$/', $host);
+        $isShortMapsHost = $host === 'maps.app.goo.gl' || $host === 'goo.gl';
+
+        if (!$isGoogleHost && !$isShortMapsHost) {
+            return false;
+        }
+
+        if ($host === 'maps.app.goo.gl') {
+            return true;
+        }
+
+        if ($host === 'goo.gl') {
+            return str_starts_with($path, '/maps');
+        }
+
+        if (str_contains($path, '/maps')) {
+            return true;
+        }
+
+        return str_contains($query, 'q=')
+            || str_contains($query, 'query=')
+            || str_contains($query, 'place_id=');
     }
 }
