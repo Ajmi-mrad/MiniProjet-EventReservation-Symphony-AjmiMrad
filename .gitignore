@@ -18,3 +18,4 @@
 /.codex
 /docker/ssl/*.crt
 /docker/ssl/*.key
+/config/reference.php
