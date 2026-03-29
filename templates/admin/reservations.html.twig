@@ -1,0 +1,52 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Reservations - {{ event.title }}{% endblock %}
+
+{% block body %}
+<div class="admin-header">
+    <h1>Reservations for "{{ event.title }}"</h1>
+    <a href="{{ path('admin_dashboard') }}" class="btn btn-secondary">← Back to Dashboard</a>
+</div>
+
+<div class="admin-stats">
+    <div class="stat-card">
+        <div class="stat-number">{{ reservations|length }}</div>
+        <div class="stat-label">Total Reservations</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">{{ event.availableSeats }}</div>
+        <div class="stat-label">Seats Remaining</div>
+    </div>
+</div>
+
+{% if reservations is empty %}
+    <div class="empty-state">
+        <p>No reservations yet for this event.</p>
+    </div>
+{% else %}
+    <div class="admin-table-wrapper">
+        <table class="admin-table" id="reservationsTable">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Reserved At</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for reservation in reservations %}
+                    <tr>
+                        <td>{{ reservation.id }}</td>
+                        <td><strong>{{ reservation.name }}</strong></td>
+                        <td>{{ reservation.email }}</td>
+                        <td>{{ reservation.phone }}</td>
+                        <td>{{ reservation.createdAt|date('M d, Y H:i') }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endif %}
+{% endblock %}
