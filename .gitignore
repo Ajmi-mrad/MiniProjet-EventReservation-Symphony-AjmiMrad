@@ -15,7 +15,7 @@
 
 # Local-only files
 /.env.dev
-/.codex
+/.co*
 /docker/ssl/*.crt
 /docker/ssl/*.key
 /config/reference.php
