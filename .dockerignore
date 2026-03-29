@@ -1,0 +1,11 @@
+.git
+.env.local
+.env.*.local
+docker/ssl/*.crt
+docker/ssl/*.key
+var/
+vendor/
+node_modules/
+.idea/
+.vscode/
+*.log
