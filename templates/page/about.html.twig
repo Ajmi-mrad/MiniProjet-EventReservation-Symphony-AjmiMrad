@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}About EventBook Platform{% endblock %}
+{% block meta_description %}Learn how EventBook was designed, how reservations are handled, how admin workflows work, and how authentication choices support secure project testing.{% endblock %}
+
+{% block body %}
+<section class="events-section">
+    <div class="container">
+        <h1 class="section-title">About EventBook</h1>
+        <p>Written by Ajmi Mrad · Last updated {{ 'now'|date('F j, Y') }}</p>
+        <p>
+            EventBook is a small event reservation platform built for the FIA3-GL Symfony mini-project at ISSAT Sousse.
+            The goal is simple: let visitors discover upcoming events and book seats in a clear and fast workflow,
+            while giving administrators a secure back office to manage event content and reservations.
+        </p>
+        <p>
+            On the technical side, the project combines Symfony, PostgreSQL, Docker, JWT, and WebAuthn passkeys.
+            This gives us a practical balance between usability and security. Users can use a regular password login
+            when needed, and passkeys when they want a modern phishing-resistant experience.
+        </p>
+        <p>
+            We also keep the project intentionally readable for students. Pages, controllers, and entities are split
+            by responsibility so each part of the stack can be reviewed independently during evaluation and testing.
+        </p>
+        <p>
+            From a product perspective, this application focuses on predictability over complexity. Every screen is
+            designed around one clear action: discover, inspect, reserve, or administer. This keeps page transitions
+            understandable and makes behavior easier to verify during demos and grading. In public routes, the user can
+            quickly identify availability and move toward reservation without unnecessary friction. In admin routes, the
+            same principle appears through direct CRUD actions, explicit reservation visibility, and simple navigation.
+        </p>
+        <p>
+            From an engineering perspective, EventBook is intentionally built as a practical learning base. It includes
+            domain entities, Doctrine mapping, route security, JWT issuance, refresh tokens, and passkey registration.
+            We can trace requests from controller entry points to persistence and template rendering without hidden
+            layers. This clarity helps during debugging sessions, code review discussions, and incremental hardening.
+            The result is a project that remains understandable for students while still reflecting real-world concerns:
+            authentication strategy, data integrity, environment consistency, and baseline web security controls.
+        </p>
+        <p>
+            This page and related static pages also document ownership and policy details so the platform is easier to
+            audit. Clear context, visible responsibility, and documented data handling improve trust for users and
+            evaluators. That is especially important in academic settings where teams need to demonstrate both function
+            and reasoning behind implementation choices.
+        </p>
+    </div>
+</section>
+{% endblock %}
