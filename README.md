@@ -158,5 +158,4 @@ docker compose exec php php bin/console app:create-admin
 
 ## 6. Team Members
 - Ajmi Mrad
-- Team Member 2 (placeholder)
-- Team Member 3 (placeholder)
+
