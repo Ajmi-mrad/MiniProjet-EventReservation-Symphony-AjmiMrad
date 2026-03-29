@@ -4,34 +4,42 @@
 {% block meta_description %}Browse upcoming events, check seat availability, read event details, and complete your online reservation with EventBook in a clear and secure flow.{% endblock %}
 
 {% block body %}
-<section class="hero">
+<section class="hero" data-animate>
     <div class="container">
-        <h1 class="hero-title">Discover Amazing Events</h1>
-        <p class="hero-subtitle">Find and reserve your spot at the best events in town</p>
+        <span class="hero-kicker">Event reservation made simple</span>
+        <h1 class="hero-title">Find the right event and book in minutes.</h1>
+        <p class="hero-subtitle">Clear availability, quick details, and a focused reservation flow for desktop and mobile.</p>
+        <div class="hero-actions">
+            <a href="#upcoming-events" class="btn btn-primary">Explore Events</a>
+            <a href="#how-it-works" class="btn btn-secondary">How It Works</a>
+        </div>
     </div>
 </section>
 
-<section class="events-section">
+<section class="events-section" id="upcoming-events" data-animate>
     <div class="container">
-        <h2 class="section-title">Upcoming Events</h2>
+        <div class="section-header">
+            <h2 class="section-title">Upcoming Events</h2>
+            <p class="section-subtitle">Select an event to review details and reserve your seat instantly.</p>
+        </div>
 
         {% if events is empty %}
-            <div class="empty-state">
-                <div class="empty-icon">📅</div>
+            <div class="empty-state" data-animate>
+                <div class="empty-icon" aria-hidden="true">EV</div>
                 <h3>No upcoming events</h3>
-                <p>Check back soon for exciting new events!</p>
+                <p>New sessions will appear here as soon as they are published.</p>
                 <a href="{{ path('admin_dashboard') }}" class="btn btn-secondary">Add Event (Admin)</a>
             </div>
         {% else %}
             <div class="events-grid">
                 {% for event in events %}
-                    <article class="event-card" id="event-{{ event.id }}">
+                    <article class="event-card" id="event-{{ event.id }}" data-animate>
                         <div class="event-card-image">
                             {% if event.image %}
                                 <img src="{{ asset(event.image) }}" alt="{{ event.title }}">
                             {% else %}
-                                <div class="event-card-placeholder">
-                                    <span>🎉</span>
+                                <div class="event-card-placeholder" aria-hidden="true">
+                                    <span>{{ event.title|slice(0, 1)|upper }}</span>
                                 </div>
                             {% endif %}
                             <div class="event-card-badge">
@@ -48,7 +56,7 @@
                                 <span class="date-month">{{ event.date|date('M Y') }}</span>
                             </div>
                             <h3 class="event-card-title">{{ event.title }}</h3>
-                            <p class="event-card-location">📍 {{ event.location }}</p>
+                            <p class="event-card-location"><span class="meta-label">Location</span>{{ event.location }}</p>
                             <p class="event-card-desc">{{ event.description|slice(0, 120) }}{% if event.description|length > 120 %}...{% endif %}</p>
                             <div class="event-card-actions">
                                 <a href="{{ path('app_event_show', {id: event.id}) }}" class="btn btn-secondary">View Details</a>
@@ -66,37 +74,30 @@
     </div>
 </section>
 
-<section class="events-section">
+<section class="events-section" id="how-it-works" data-animate>
     <div class="container">
-        <h2 class="section-title">How EventBook Works</h2>
-        <p>Written by Ajmi Mrad · Last updated {{ 'now'|date('F j, Y') }}</p>
-        <p>
-            EventBook was designed to keep reservation flow simple for both visitors and administrators. As a visitor,
-            you can browse upcoming events, open the detail page, check the date and location, then submit a short form
-            with your contact information. Right after confirmation, your reservation is saved and a confirmation page is
-            generated so you can verify your booking details. This avoids long multi-step forms and keeps the experience
-            fast on both desktop and mobile devices.
-        </p>
-        <p>
-            On the administration side, event management is centralized in a secure dashboard. Admin users can create
-            events, edit existing data, upload an event image, and track reservations per event. This makes it easy to
-            monitor remaining seats and decide when to close registration or open new sessions. We intentionally keep the
-            workflow practical: one interface for event CRUD, one page for reservation review, and clear separation
-            between public and admin routes.
-        </p>
-        <p>
-            The authentication layer supports passkeys and JWT for API usage, with a password fallback when needed. This
-            hybrid approach lets the project demonstrate modern authentication patterns while keeping compatibility during
-            testing. If you are reviewing this project for coursework, you can navigate from this homepage to event
-            details, reserve a seat, test admin pages, and inspect API auth endpoints to validate the full scope of the
-            assignment.
-        </p>
-        <p>
-            We also focus on operational clarity. The platform includes baseline crawlability files, explicit route
-            structure, and secure default headers so automated checks and manual audits can be reproduced reliably.
-            Keeping these elements visible in a student project helps demonstrate not only feature delivery but also
-            practical maintenance standards.
-        </p>
+        <div class="section-header">
+            <h2 class="section-title">How EventBook Works</h2>
+            <p class="section-subtitle">A concise three-step process focused on speed and clarity.</p>
+        </div>
+
+        <div class="info-grid">
+            <article class="info-card" data-animate>
+                <span class="step-index">01</span>
+                <h3>Browse</h3>
+                <p>Open the events list and compare dates, locations, and available seats at a glance.</p>
+            </article>
+            <article class="info-card" data-animate>
+                <span class="step-index">02</span>
+                <h3>Review</h3>
+                <p>Check full event details, confirm timing, and validate seat availability before booking.</p>
+            </article>
+            <article class="info-card" data-animate>
+                <span class="step-index">03</span>
+                <h3>Reserve</h3>
+                <p>Submit your contact details once and receive immediate confirmation of your reservation.</p>
+            </article>
+        </div>
     </div>
 </section>
 {% endblock %}

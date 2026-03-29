@@ -4,44 +4,38 @@
 {% block meta_description %}Read how EventBook handles reservation records, authentication data, retention expectations, and security practices within this academic project context.{% endblock %}
 
 {% block body %}
-<section class="events-section">
+<section class="events-section" data-animate>
     <div class="container">
-        <h1 class="section-title">Privacy Policy</h1>
-        <p>Written by Ajmi Mrad · Last updated {{ 'now'|date('F j, Y') }}</p>
-        <p>
-            EventBook collects only the data required to run event reservations: name, email, phone number, and
-            reservation timestamp. For authentication, accounts may include email, username, password hash, and
-            passkey metadata.
-        </p>
-        <p>
-            This project is part of an academic assignment and is not intended for production traffic. Data is stored
-            in the project database used by the local environment. Access is limited to project administrators and
-            instructors involved in evaluation.
-        </p>
-        <p>
-            We do not sell or share reservation data for advertising. If you need your test data removed during project
-            review, contact the project owner and include the email used for reservation.
-        </p>
-        <p>
-            Data is used for reservation processing, route protection, and project evaluation. Logs and records may be
-            consulted when debugging issues, validating assignment requirements, or reviewing security behavior. Access to
-            these records is limited to the project owner and authorized academic reviewers.
-        </p>
-        <p>
-            Retention is aligned with project lifecycle needs. Test records can be purged when no longer needed for
-            grading, demonstration, or debugging. Authentication artifacts are stored using standard Symfony and bundle
-            mechanisms, with password hashing enabled and signed JWT usage for API access.
-        </p>
-        <p>
-            Because this environment is educational and self-hosted, users should avoid submitting highly sensitive
-            personal data. Reservation inputs should be limited to information needed for event booking demonstrations.
-            If you suspect your data was entered incorrectly or needs correction, send a request through the contact page
-            with enough detail to identify the relevant record.
-        </p>
-        <p>
-            This policy may be updated as implementation evolves. Material changes to data handling should be reflected
-            here to keep project documentation transparent and auditable.
-        </p>
+        <header class="section-header" data-animate>
+            <h1 class="section-title">Privacy Policy</h1>
+            <p class="section-subtitle">How reservation and authentication data is handled in this academic project environment.</p>
+        </header>
+
+        <div class="content-panel policy-copy" data-animate>
+            <p>
+                EventBook collects only data needed for reservations: name, email, phone number, and reservation timestamp.
+                Authentication data can include email, username, password hash, and passkey metadata.
+            </p>
+            <p>
+                This project is academic and not intended for production traffic. Data is stored in the local project
+                database and accessed only by project administrators and authorized reviewers.
+            </p>
+            <p>
+                Reservation data is never sold for advertising. If you need test data removed, contact the project owner
+                and include the email used during reservation.
+            </p>
+            <p>
+                Records are used for reservation processing, access control, debugging, and assignment evaluation.
+                Retention follows coursework lifecycle needs and records can be purged when no longer required.
+            </p>
+            <p>
+                Avoid submitting highly sensitive personal information in this environment. If data is incorrect,
+                request correction through the contact page with enough detail to identify the related entry.
+            </p>
+            <p>
+                This policy may be updated as implementation evolves to keep data-handling behavior transparent.
+            </p>
+        </div>
     </div>
 </section>
 {% endblock %}

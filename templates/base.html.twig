@@ -21,22 +21,45 @@
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
     <title>{% block title %}EventBook{% endblock %} | Event Reservation</title>
 
-    <link rel="stylesheet" href="{{ asset('css/style.css') }}?v=20260330">
+    <script>
+        (function () {
+            var stored = null;
+            try {
+                stored = localStorage.getItem('eventbook-theme');
+            } catch (error) {
+                stored = null;
+            }
+            var theme = (stored === 'light' || stored === 'dark')
+                ? stored
+                : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}?v=20260329b">
     {% block stylesheets %}{% endblock %}
 </head>
 <body>
     <nav class="navbar">
         <div class="container navbar-content">
-            <a href="{{ path('app_home') }}" class="navbar-brand">
-                <span class="brand-icon">🎪</span>
+            <a href="{{ path('app_home') }}" class="navbar-brand" aria-label="EventBook home">
+                <span class="brand-mark" aria-hidden="true">EB</span>
                 <span class="brand-text">EventBook</span>
             </a>
-            <div class="navbar-links">
+
+            <div class="navbar-links" aria-label="Primary navigation">
                 <a href="{{ path('app_home') }}" class="nav-link">Events</a>
                 <a href="{{ path('app_about') }}" class="nav-link">About</a>
                 <a href="{{ path('app_contact') }}" class="nav-link">Contact</a>
-                <a href="{{ path('admin_dashboard') }}" class="nav-link nav-link-admin">Add Event</a>
-                <a href="#" class="nav-link" id="authBtn">Sign In</a>
+            </div>
+
+            <div class="navbar-actions">
+                <a href="{{ path('admin_dashboard') }}" class="btn btn-ghost btn-nav">Add Event</a>
+                <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode">
+                    <span class="theme-icon" aria-hidden="true"></span>
+                    <span class="theme-label">Dark</span>
+                </button>
+                <a href="#" class="btn btn-secondary btn-auth" id="authBtn">Sign In</a>
             </div>
         </div>
     </nav>
@@ -58,11 +81,11 @@
     </main>
 
     <footer class="footer">
-        <div class="container">
-            <p>&copy; {{ 'now'|date('Y') }} EventBook — ISSAT Sousse FIA3-GL Mini Project</p>
+        <div class="container footer-content">
+            <p>&copy; {{ 'now'|date('Y') }} EventBook</p>
             <p>
-                <a href="{{ path('app_privacy') }}">Privacy Policy</a> ·
-                <a href="{{ path('app_about') }}">About</a> ·
+                <a href="{{ path('app_privacy') }}">Privacy Policy</a> |
+                <a href="{{ path('app_about') }}">About</a> |
                 <a href="{{ path('app_contact') }}">Contact</a>
             </p>
         </div>
@@ -70,7 +93,7 @@
 
     <div id="authModal" class="modal-overlay" style="display:none;">
         <div class="modal">
-            <button type="button" class="modal-close" id="authModalClose">&times;</button>
+            <button type="button" class="modal-close" id="authModalClose" aria-label="Close authentication modal">&times;</button>
             <h2 class="modal-title" id="authModalTitle">Sign In</h2>
 
             <div id="authTabs" class="auth-tabs">
@@ -92,7 +115,7 @@
                 </button>
                 <div class="divider"><span>or</span></div>
                 <button type="button" class="btn btn-passkey btn-full" id="loginPasskeyBtn">
-                    🔐 Login with Passkey
+                    Login with Passkey
                 </button>
             </div>
 
@@ -110,7 +133,7 @@
                     <input type="password" id="registerPassword" placeholder="Choose a password" required>
                 </div>
                 <button type="button" class="btn btn-primary btn-full" id="registerBtn">
-                    Register & Create Passkey
+                    Register and Create Passkey
                 </button>
             </div>
 
@@ -118,7 +141,8 @@
         </div>
     </div>
 
-    <script src="{{ asset('js/auth.js') }}?v=20260330"></script>
+    <script src="{{ asset('js/theme.js') }}?v=20260329b" defer></script>
+    <script src="{{ asset('js/auth.js') }}?v=20260330" defer></script>
     {% block javascripts %}{% endblock %}
 </body>
 </html>

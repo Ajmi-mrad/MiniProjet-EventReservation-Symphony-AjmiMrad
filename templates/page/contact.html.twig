@@ -1,42 +1,36 @@
 {% extends 'base.html.twig' %}
 
 {% block title %}Contact EventBook Team{% endblock %}
-{% block meta_description %}Reach the EventBook project owner for technical questions, bug reports, assignment follow-up, or data removal requests linked to reservation tests.{% endblock %}
+{% block meta_description %}Contact the EventBook project owner for issue reporting, reservation data requests, and assignment follow-up.{% endblock %}
 
 {% block body %}
-<section class="events-section">
+<section class="events-section" data-animate>
     <div class="container">
-        <h1 class="section-title">Contact</h1>
-        <p>Written by Ajmi Mrad · Last updated {{ 'now'|date('F j, Y') }}</p>
-        <p>
-            For academic questions about this project, you can contact the project owner directly:
-        </p>
-        <ul>
-            <li>Name: Ajmi Mrad</li>
-            <li>Program: FIA3-GL, ISSAT Sousse</li>
-            <li>Email: ajmi.mrad@example.com</li>
-        </ul>
-        <p>
-            If you are testing the platform and spot an issue, please include the page URL, a short reproduction
-            sequence, and the expected behavior. This helps us reproduce and fix problems quickly.
-        </p>
-        <p>
-            To keep communication efficient, the best report format is: context, exact steps, expected result, actual
-            result, and optional screenshot. If the issue is API-related, include endpoint, method, request payload, and
-            response status. If the issue is visual, include browser version and screen size. Clear reports reduce
-            turnaround time and prevent false positives during validation.
-        </p>
-        <p>
-            For reservation data updates or cleanup, mention the email used in the reservation form and, when possible,
-            the approximate submission time. This allows quick filtering in the admin panel and database records. Because
-            this platform is used in an academic environment, requests are processed for project quality assurance and
-            demonstration consistency.
-        </p>
-        <p>
-            For security feedback, provide a responsible disclosure summary with scope, impact, and reproducible steps.
-            We prioritize issues that impact authentication, data exposure, or authorization boundaries. Reports are
-            handled in good faith and used strictly to improve the project quality.
-        </p>
+        <header class="section-header" data-animate>
+            <h1 class="section-title">Contact</h1>
+            <p class="section-subtitle">Need support or want to report an issue? Use the details below.</p>
+        </header>
+
+        <div class="info-grid">
+            <article class="info-card" data-animate>
+                <h3>Email</h3>
+                <p><a href="mailto:ajmi.mrad@example.com">ajmi.mrad@example.com</a></p>
+            </article>
+            <article class="info-card" data-animate>
+                <h3>Phone</h3>
+                <p><a href="tel:+21600000000">+216 00 000 000</a></p>
+            </article>
+            <article class="info-card" data-animate>
+                <h3>Program</h3>
+                <p>FIA3-GL, ISSAT Sousse</p>
+            </article>
+        </div>
+
+        <div class="content-panel" data-animate>
+            <h2>Fast issue reporting</h2>
+            <p>For quicker resolution, include page URL, exact steps, expected result, and actual result.</p>
+            <a class="btn btn-primary" href="mailto:ajmi.mrad@example.com?subject=EventBook%20Support%20Request">Send Support Request</a>
+        </div>
     </div>
 </section>
 {% endblock %}

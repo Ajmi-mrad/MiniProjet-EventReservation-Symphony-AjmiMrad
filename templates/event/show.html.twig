@@ -4,35 +4,35 @@
 {% block meta_description %}See details for {{ event.title }} in {{ event.location }}, check availability, and reserve your spot online.{% endblock %}
 
 {% block body %}
-<section class="event-detail">
+<section class="event-detail" data-animate>
     <div class="container">
-        <a href="{{ path('app_home') }}" class="back-link">← Back to Events</a>
+        <a href="{{ path('app_home') }}" class="back-link">Back to Events</a>
 
         <div class="event-detail-grid">
-            <div class="event-detail-image">
+            <div class="event-detail-image" data-animate>
                 {% if event.image %}
                     <img src="{{ asset(event.image) }}" alt="{{ event.title }}">
                 {% else %}
-                    <div class="event-detail-placeholder">
-                        <span>🎉</span>
+                    <div class="event-detail-placeholder" aria-hidden="true">
+                        <span>{{ event.title|slice(0, 2)|upper }}</span>
                     </div>
                 {% endif %}
             </div>
 
-            <div class="event-detail-info">
+            <div class="event-detail-info" data-animate>
                 <h1 class="event-detail-title">{{ event.title }}</h1>
 
                 <div class="event-meta">
                     <div class="meta-item">
-                        <span class="meta-icon">📅</span>
+                        <span class="meta-label">Date</span>
                         <span>{{ event.date|date('l, F j, Y') }} at {{ event.date|date('H:i') }}</span>
                     </div>
                     <div class="meta-item">
-                        <span class="meta-icon">📍</span>
+                        <span class="meta-label">Location</span>
                         <span>{{ event.location }}</span>
                     </div>
                     <div class="meta-item">
-                        <span class="meta-icon">💺</span>
+                        <span class="meta-label">Seats</span>
                         {% if event.availableSeats > 0 %}
                             <span class="seats-available">{{ event.availableSeats }} seats available out of {{ event.seats }}</span>
                         {% else %}
