@@ -4,7 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Login | EventBook</title>
-    <link rel="stylesheet" href="{{ asset('css/admin.css') }}?v=20260330">
+    <script>
+        (function () {
+            var stored = null;
+            try {
+                stored = localStorage.getItem('eventbook-theme');
+            } catch (error) {
+                stored = null;
+            }
+            var theme = (stored === 'light' || stored === 'dark')
+                ? stored
+                : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+    <link rel="stylesheet" href="{{ asset('css/admin.css') }}?v=20260330c">
 </head>
 <body class="login-body">
     <div class="login-container">

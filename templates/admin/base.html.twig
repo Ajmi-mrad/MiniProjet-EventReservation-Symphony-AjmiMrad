@@ -4,7 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}Admin{% endblock %} | EventBook Admin</title>
-    <link rel="stylesheet" href="{{ asset('css/admin.css') }}?v=20260330">
+    <script>
+        (function () {
+            var stored = null;
+            try {
+                stored = localStorage.getItem('eventbook-theme');
+            } catch (error) {
+                stored = null;
+            }
+            var theme = (stored === 'light' || stored === 'dark')
+                ? stored
+                : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
+    </script>
+    <link rel="stylesheet" href="{{ asset('css/admin.css') }}?v=20260330c">
 </head>
 <body>
     <nav class="admin-navbar">
@@ -12,10 +26,16 @@
             <a href="{{ path('admin_dashboard') }}" class="admin-brand">
                 <span>🎪</span> EventBook <span class="admin-badge">Admin</span>
             </a>
-            <div class="admin-nav-links">
-                <a href="{{ path('admin_dashboard') }}">Dashboard</a>
-                <a href="{{ path('admin_event_new') }}">+ New Event</a>
-                <a href="{{ path('admin_logout') }}" class="btn-logout">Logout</a>
+            <div class="admin-navbar-actions">
+                <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to dark mode">
+                    <span class="theme-icon" aria-hidden="true"></span>
+                    <span class="theme-label">Dark</span>
+                </button>
+                <div class="admin-nav-links">
+                    <a href="{{ path('admin_dashboard') }}">Dashboard</a>
+                    <a href="{{ path('admin_event_new') }}">+ New Event</a>
+                    <a href="{{ path('admin_logout') }}" class="btn-logout">Logout</a>
+                </div>
             </div>
         </div>
     </nav>
@@ -32,5 +52,7 @@
             {% block body %}{% endblock %}
         </div>
     </main>
+
+    <script src="{{ asset('js/theme.js') }}?v=20260330" defer></script>
 </body>
 </html>

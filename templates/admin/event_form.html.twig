@@ -28,7 +28,12 @@
             <div class="form-group">
                 <label for="time">Time</label>
                 <div class="input-with-leading-icon">
-                    <span class="leading-input-icon" aria-hidden="true">🕒</span>
+                    <span class="leading-input-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" focusable="false">
+                            <circle cx="12" cy="12" r="8"></circle>
+                            <path d="M12 8.5v4.2l2.8 1.7"></path>
+                        </svg>
+                    </span>
                     <input type="time" id="time" name="time" value="{{ event ? event.date|date('H:i') : '' }}" step="60" required>
                 </div>
             </div>
@@ -51,7 +56,12 @@
                     aria-label="Open location in Google Maps"
                     title="Open location in Google Maps"
                 >
-                    <span aria-hidden="true">🗺️</span>
+                    <span class="icon-action-glyph" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" focusable="false">
+                            <path d="M12 21s-5.8-5.5-5.8-9.9a5.8 5.8 0 1 1 11.6 0C17.8 15.5 12 21 12 21z"></path>
+                            <circle cx="12" cy="11" r="2.2"></circle>
+                        </svg>
+                    </span>
                 </a>
             </div>
             <p class="help-text">Search and pick the place in Google Maps using the icon, then paste the shared link below.</p>
